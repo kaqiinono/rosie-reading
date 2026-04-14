@@ -1,0 +1,38 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# next.js
+.next/
+out/
+
+# production
+build/
+
+# misc
+.DS_Store
+*.pem
+.env*.local
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# typescript
+*.tsbuildinfo
+
+# pwa
+sw.js.map
+
+# ide
+.idea/
+.vscode/
+
+# old html files (backed up)
+old-html/
+*/.DS_Store
+.superpowers
+/files/
+/tmp/

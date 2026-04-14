@@ -1,0 +1,54 @@
+/* ============================================================
+   keynote-fix.css
+   用途：修复 Pages/Keynote 导出 HTML 在各端显示过小的问题
+   使用：在 index.html 的 <head> 中引入此文件即可
+   <link rel="stylesheet" href="keynote-fix.css">
+   ============================================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: black;
+}
+
+/* 播放区域铺满整个视口 */
+#stageArea {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+}
+
+/* left 锁 0 防止水平偏移；top 设为 20px 实现垂直居中 */
+#stage,
+#hyperlinkPlane {
+  top: 20px !important;
+  left: 0 !important;
+}
+
+/* ── 竖屏自动旋转 ──────────────────────────────────────────
+   横向幻灯片在竖屏上会留大量空白，把整个 stageArea 旋转 90°
+   让内容横过来铺满屏幕，视觉上等同于横屏观看。
+────────────────────────────────────────────────────────── */
+@media screen and (orientation: portrait) {
+  #stageArea {
+    width: 100vh !important;
+    height: 100vw !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 100vw !important;
+    transform: rotate(90deg) !important;
+    transform-origin: top left !important;
+  }
+
+  /* 竖屏下重置 stage 的 top，由 JS transform 重新计算居中 */
+  #stage,
+  #hyperlinkPlane {
+    top: 0 !important;
+    left: 0 !important;
+  }
+}
